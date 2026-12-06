@@ -19,7 +19,7 @@ This PCB was designed for the show with a few goals in mind:
 
 Most of these requirements were easy to meet. The PCB uses a simple 8 to 12v DC, 1A wall wart with a positive center barrel connector, but there was one surface mount connector as an option for those who wanted an alternate power jack to use +5v DC regulated. Using BASIC made it easier to accommodate novice programmers instead of requiring knowledge of assembly or machine code.
 
-These processors and most of the parts are easily salvaged from other PCBs. A retro or homebrew build shouldn't be expensive! It works with 8031, 8032, 8051, or 8052 CPUs as it grounds the pin that would force the 805x CPUs to ignore their internal ROMs and boot the BASIC-52 1.2a from EPROM.
+These processors and most of the parts are easily salvaged from other PCBs. A retro or homebrew build shouldn't be expensive! It works with 8031, 8032, 8051, or 8052 CPUs as it grounds the pin that would force the 805x CPUs to ignore their internal ROMs and boot the BASIC-52 1.2a from EPROM. For those in Europe, the [Heinpragt.nl] web store(https://www.heinpragt.nl/?product=nmc27c64q-150-eprom-8031-kit-computer-for-vcf-southwest) sells pre-programmed ROMs and other ICs to help you build the kit without the expensive shipping and tariffs from the USA.
 
 The unused pins of the microcontroller were brought out to a 20-pin header, labeled CN1, to make for easy expansion. The pins can do both input and output so their use is limited only by your imagination. Latches can be used to hold outputs at a fixed level, transistors can be used to switch larger loads such as relays, and optoisolators can be used to safely interface to the outside world. 
 
@@ -35,7 +35,11 @@ Computer ROM Memory Map:
 
 Computer RAM Memory Map:
 
-0000-7FFFh - RAM
+0000-007Fh - Internal RAM (803x CPU)
+0080-7FFFh - External 32K x 8 RAM
+or
+0000-00FFh - Internal RAM (805x CPU)
+0100-7FFFh - External 32K x 8 RAM
 
 ---------
 
