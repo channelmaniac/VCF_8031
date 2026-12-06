@@ -10,7 +10,9 @@ E000H - FFFFH  SRAM sitting in both RAM and ROM address space
 
 As designed, the left ROM sits at 2000H and contains code to extend the BASIC-52 command set by adding the command CAMEL (case insensitive) to launch CamelForth. The center ROM sits at A000H and contains CamelForth 1.6. Change the .org statement and recompile to change addresses. Source code is available online at http://www.camelforth.com/page.php?4. The RAM sits at E000H as required by CamelForth. That address range can be changed in the source code and recompiled, but the RAM must still sit in both the ROM and RAM address space. This can be accomplished by ANDing the /PSEN and /RD signals to the RAM chip.
 
-The BASIC-52 documentation clearly spells out how to add new commands and remap / change names for existing commands. One caveat is that there cannot be any collisions in naming. This is why "camel" starts CamelForth and not "forth" as that would conflict with BASIC's FOR statement. See ExtBASIC.ASM and Intel's BASIC-52 documentation to see how this was done for this expansion PCB. 
+BASIC-52 does not "see" the RAM at E000h for use as it's not contiguous with the base 32K of SRAM on board but you should be able to access it with the XBY command to "poke" machine code into that memory range then use a CALL to execute it from BASIC-52.
+
+The BASIC-52 documentation clearly spells out how to add new commands and remap / change names for existing commands. One caveat is that there cannot be any collisions in naming. This is why "camel" starts CamelForth and not "forth" as that would conflict with BASIC's FOR statement. See ExtBASIC.ASM and Intel's BASIC-52 documentation to see how this was done for this expansion PCB. It requires very specific memory addresses to be used so it was put into a separate EPROM.
 
 NOTE: The ROM for extending BASIC commands must be an SGS M2764A or ST M2764A. The 27C64A from SGS/ST will not work. I have not found any other EPROM that would work. I haven't delved into the whys yet with a logic analyzer.
 
@@ -20,4 +22,4 @@ Avery Labels were used to cover and protect the EPROMs. Those files are provided
 
 ============
 
-Now that VCFSW 2024 is in the books, the Gerbers and schematics for this expansion have been uploaded into the Expansion PCB/Gerbers/ folder.
+Now that VCFSW 2024 is in the books, the Gerbers and the hand drawn starter schematic for this expansion have been uploaded into the Expansion PCB/Gerbers/ folder.
