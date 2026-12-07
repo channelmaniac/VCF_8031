@@ -1,0 +1,36 @@
+This program shows off Kaprekar's constant, which is 6174. Takes any four digit number with at least 2 different digits, arranges its digits in descending and ascending order, and subtracts the smaller number from the larger until the constant is reached: 6174.
+
+The gotcha here is that BASIC-52 does not use a semicolon in print statements to concatenate strings, text, and variables, but rather a comma.
+
+1 REM Demonstrate Kaprekar's constant: 6174
+10 INPUT "ENTER 4-DIGIT NUMBER: ", N
+20 ST = 0
+30 DIM D(4)
+40 IF N = 6174 THEN GOTO 220
+
+50 REM EXTRACT 4 DIGITS
+60 T = N
+70 FOR I = 1 TO 4
+80   Q = INT(T / 10)
+90   D(I) = T - (Q * 10)
+100  T = Q
+110 NEXT I
+
+120 REM BUBBLE SORT ASCENDING
+130 FOR I = 1 TO 3
+140   FOR J = I + 1 TO 4
+150     IF D(I) > D(J) THEN TM = D(I) : D(I) = D(J) : D(J) = TM
+160   NEXT J
+170 NEXT I
+
+180 REM BUILD SMALLEST AND LARGEST
+190 SM = D(1)*1000 + D(2)*100 + D(3)*10 + D(4)
+200 BG = D(4)*1000 + D(3)*100 + D(2)*10 + D(1)
+
+210 N = BG - SM
+212 ST = ST + 1
+214 PRINT "STEP ", ST, ": ", BG, " - ", SM, " = ", N
+216 GOTO 40
+
+220 PRINT "REACHED 6174 IN ", ST, " STEPS"
+230 END
