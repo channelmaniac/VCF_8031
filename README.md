@@ -27,6 +27,8 @@ The expansion interface, labeled CN2, uses a 40-pin header and allows for additi
 
 The computer runs BASIC-52 version 1.2a which was modified by Dan Karmann to run on the 8051 instead of the 8052 architecture which has some minor differences such as one less timer. The 803x/805x architecture is different from what you're probably used to. It has 64K of address space, but has separate 64K RAM and ROM address spaces. This code is not mine so it will not be on this repository but is easily found as a .hex file online. If your EPROM programmer does not support .hex files, you will need a utility to convert the file to binary. These programs may require DOSBox on your Windows PC to run.
 
+If you wish to play with this online, check out the [VCF 8031 Emulator that KD5TKR created!!!](https://kd5tkr.github.io/8031-emulator/)
+
 ---------
 
 Computer ROM Memory Map:
