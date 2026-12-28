@@ -4,4 +4,4 @@ It has a bad habit of autoINcorrecting as you type! BASIC-52 is a robust languag
 
 To turn this autoINcorrection behavior off for good, go to File > Options then open the Proofing menu. Under there choose the AutoCorrect Options and under the AutoFormat As You Type tab, click to uncheck the Hyphens with dash option. Click OK then OK again to close out that dialog and you can then create and edit your documents without worry of being automatically incorrected. 
 
-!{https://github.com/channelmaniac/VCF_8031/TurnOffHyphens.PNG)
+![Screenshot](/TurnOffHyphens.PNG)
